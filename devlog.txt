@@ -105,3 +105,28 @@
 
 ---
 
+### Commit: (pending) - Click detection with Raycaster (PRD #7)
+- Implemented THREE.Raycaster for mouse-to-tile intersection detection
+- Click events converted to normalized device coordinates for raycasting
+- Visual feedback: clicked tile highlights in light green (0x7a9f7a)
+- Previous selection resets when clicking a new tile
+- Console logs grid coordinates on click (e.g., "Tile clicked: (3, 3)")
+
+**Files modified:**
+- src/main.ts - Added raycaster, mouse vector, click handler, selection tracking
+
+**Technical notes:**
+- Mouse coords normalized to -1 to +1 range for Three.js NDC
+- Raycaster filters out LineSegments (tile borders), only tests Mesh objects
+- Selected tile tracked to restore original color on new selection
+- userData.gridX/gridY used for coordinate mapping
+
+**Verification:**
+- Clicking center tile logs (3, 3) - correct center of 7x7 grid
+- Clicking different tile updates highlight and logs new coords
+- No console errors
+
+**Next:** PRD #8 - Zone map with distinct areas
+
+---
+

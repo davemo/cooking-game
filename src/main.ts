@@ -142,6 +142,49 @@ window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight)
 })
 
+// Raycaster for click detection
+const raycaster = new THREE.Raycaster()
+const mouse = new THREE.Vector2()
+
+// Track currently selected tile for visual feedback
+let selectedTile: THREE.Mesh | null = null
+const highlightColor = 0x7a9f7a // Light green highlight
+
+// Handle click events
+renderer.domElement.addEventListener('click', (event: MouseEvent) => {
+  // Convert mouse position to normalized device coordinates (-1 to +1)
+  mouse.x = (event.clientX / window.innerWidth) * 2 - 1
+  mouse.y = -(event.clientY / window.innerHeight) * 2 + 1
+
+  // Update raycaster with camera and mouse position
+  raycaster.setFromCamera(mouse, camera)
+
+  // Get all tile meshes (filter out edge lines)
+  const tileMeshes = gridGroup.children.filter(
+    (child): child is THREE.Mesh => child instanceof THREE.Mesh
+  )
+
+  // Find intersections
+  const intersects = raycaster.intersectObjects(tileMeshes)
+
+  if (intersects.length > 0) {
+    const clickedTile = intersects[0].object as THREE.Mesh
+    const { gridX, gridY } = clickedTile.userData
+
+    // Reset previous selection
+    if (selectedTile && selectedTile !== clickedTile) {
+      const prevColorIndex = (selectedTile.userData.gridX + selectedTile.userData.gridY) % tileColors.length
+      ;(selectedTile.material as THREE.MeshBasicMaterial).color.setHex(tileColors[prevColorIndex])
+    }
+
+    // Highlight clicked tile
+    ;(clickedTile.material as THREE.MeshBasicMaterial).color.setHex(highlightColor)
+    selectedTile = clickedTile
+
+    console.log(`Tile clicked: (${gridX}, ${gridY})`)
+  }
+})
+
 // Animation loop
 function animate() {
   requestAnimationFrame(animate)

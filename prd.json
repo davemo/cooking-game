@@ -80,7 +80,7 @@
       "Verify click registers (console log or visual feedback)",
       "Click coordinates map correctly to grid position"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": 8,
