@@ -59,3 +59,23 @@
 
 ---
 
+### Commit: e82951d - Three.js OrthographicCamera rendering (PRD #5)
+- Implemented Three.js scene with OrthographicCamera
+- Canvas renders via WebGLRenderer with antialiasing
+- Added test plane to verify rendering works
+- Resize handler maintains aspect ratio
+- Animation loop runs continuous render
+
+**Files modified:**
+- src/main.ts - Full Three.js setup with scene, camera, renderer
+
+**Verification:**
+- Canvas element exists in DOM
+- WebGL context active (webgl2)
+- No console errors (only favicon 404)
+- Test plane visible and centered
+
+**Next:** PRD #6 - Isometric grid with placeholder tiles
+
+---
+

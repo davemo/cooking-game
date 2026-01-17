@@ -57,7 +57,7 @@
       "Verify Three.js scene renders without errors",
       "Check console for no WebGL errors"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": 6,
