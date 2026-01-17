@@ -1,5 +1,6 @@
 // Stonekettle - Dwarven Foraging & Cooking Game
 import * as THREE from 'three'
+import { zones, getEdgeDirection, type ZoneId, type Zone } from './game/data/zones'
 
 console.log('Stonekettle initializing...')
 
@@ -9,6 +10,10 @@ const TILE_HEIGHT = 32
 
 // Grid size
 const GRID_SIZE = 7 // 7x7 grid
+
+// Current zone state
+let currentZoneId: ZoneId = 'kitchen'
+let currentZone: Zone = zones[currentZoneId]
 
 // Convert grid coordinates to screen (isometric) coordinates
 function gridToScreen(gridX: number, gridY: number): { x: number; y: number } {
@@ -70,66 +75,119 @@ function createDiamondGeometry(): THREE.BufferGeometry {
   return geometry
 }
 
-// Tile color palette for visual variety
-const tileColors = [
-  0x3d5a45, // dark green
-  0x4a6b52, // green
-  0x526b4a, // olive green
-  0x5a7052, // sage
-  0x4a5a42  // muted green
-]
-
-// Create the isometric grid
+// Create the isometric grid group
 const gridGroup = new THREE.Group()
+scene.add(gridGroup)
 
 // Center offset: shift grid so center tile is at origin
 const centerOffset = (GRID_SIZE - 1) / 2
 
-for (let gx = 0; gx < GRID_SIZE; gx++) {
-  for (let gy = 0; gy < GRID_SIZE; gy++) {
-    // Get screen position for this grid cell
-    const screenPos = gridToScreen(gx - centerOffset, gy - centerOffset)
+// Build the grid for the current zone
+function buildZoneGrid(zone: Zone): void {
+  // Clear existing grid
+  while (gridGroup.children.length > 0) {
+    const child = gridGroup.children[0]
+    gridGroup.remove(child)
+    if (child instanceof THREE.Mesh || child instanceof THREE.LineSegments) {
+      child.geometry.dispose()
+      if (child.material instanceof THREE.Material) {
+        child.material.dispose()
+      }
+    }
+  }
 
-    // Create diamond tile
-    const geometry = createDiamondGeometry()
-    const colorIndex = (gx + gy) % tileColors.length
-    const material = new THREE.MeshBasicMaterial({
-      color: tileColors[colorIndex],
-      side: THREE.DoubleSide
-    })
-    const tile = new THREE.Mesh(geometry, material)
+  const tileColors = zone.colors
 
-    // Position tile
-    tile.position.set(screenPos.x, -screenPos.y, 0) // Negate y for proper isometric orientation
+  for (let gx = 0; gx < GRID_SIZE; gx++) {
+    for (let gy = 0; gy < GRID_SIZE; gy++) {
+      // Get screen position for this grid cell
+      const screenPos = gridToScreen(gx - centerOffset, gy - centerOffset)
 
-    // Store grid coordinates for later use
-    tile.userData = { gridX: gx, gridY: gy }
+      // Create diamond tile
+      const geometry = createDiamondGeometry()
+      const colorIndex = (gx + gy) % tileColors.length
 
-    gridGroup.add(tile)
+      // Check if this tile is on an edge with a connection
+      const edgeDir = getEdgeDirection(gx, gy, GRID_SIZE)
+      const hasConnection = edgeDir && zone.connections[edgeDir]
 
-    // Add tile border for definition
-    const edgeGeometry = new THREE.BufferGeometry()
-    const halfW = TILE_WIDTH / 2
-    const halfH = TILE_HEIGHT / 2
-    const edgeVertices = new Float32Array([
-      0, halfH, 0,
-      halfW, 0, 0,
-      halfW, 0, 0,
-      0, -halfH, 0,
-      0, -halfH, 0,
-      -halfW, 0, 0,
-      -halfW, 0, 0,
-      0, halfH, 0
-    ])
-    edgeGeometry.setAttribute('position', new THREE.BufferAttribute(edgeVertices, 3))
-    const edgeMaterial = new THREE.LineBasicMaterial({ color: 0x2a3a2e, linewidth: 1 })
-    const edge = new THREE.LineSegments(edgeGeometry, edgeMaterial)
-    edge.position.set(screenPos.x, -screenPos.y, 0.01) // Slightly in front
-    gridGroup.add(edge)
+      // Edge tiles with connections get a brighter/highlighted color
+      let tileColor = tileColors[colorIndex]
+      if (hasConnection) {
+        // Brighten the color for navigable edges
+        const color = new THREE.Color(tileColor)
+        color.offsetHSL(0, 0, 0.15) // Increase lightness
+        tileColor = color.getHex()
+      }
+
+      const material = new THREE.MeshBasicMaterial({
+        color: tileColor,
+        side: THREE.DoubleSide
+      })
+      const tile = new THREE.Mesh(geometry, material)
+
+      // Position tile
+      tile.position.set(screenPos.x, -screenPos.y, 0) // Negate y for proper isometric orientation
+
+      // Store grid coordinates and edge info for later use
+      tile.userData = {
+        gridX: gx,
+        gridY: gy,
+        isEdge: !!hasConnection,
+        edgeDirection: edgeDir,
+        originalColor: tileColor
+      }
+
+      gridGroup.add(tile)
+
+      // Add tile border for definition
+      const edgeGeometry = new THREE.BufferGeometry()
+      const halfW = TILE_WIDTH / 2
+      const halfH = TILE_HEIGHT / 2
+      const edgeVertices = new Float32Array([
+        0, halfH, 0,
+        halfW, 0, 0,
+        halfW, 0, 0,
+        0, -halfH, 0,
+        0, -halfH, 0,
+        -halfW, 0, 0,
+        -halfW, 0, 0,
+        0, halfH, 0
+      ])
+      edgeGeometry.setAttribute('position', new THREE.BufferAttribute(edgeVertices, 3))
+      const edgeMaterial = new THREE.LineBasicMaterial({ color: zone.borderColor, linewidth: 1 })
+      const edge = new THREE.LineSegments(edgeGeometry, edgeMaterial)
+      edge.position.set(screenPos.x, -screenPos.y, 0.01) // Slightly in front
+      gridGroup.add(edge)
+    }
   }
 }
 
-scene.add(gridGroup)
+// Zone indicator UI element
+const zoneIndicator = document.getElementById('zone-indicator')
+
+// Navigate to a new zone
+function navigateToZone(zoneId: ZoneId): void {
+  if (zoneId === currentZoneId) return
+
+  console.log(`Navigating from ${currentZone.name} to ${zones[zoneId].name}`)
+
+  currentZoneId = zoneId
+  currentZone = zones[zoneId]
+  selectedTile = null
+
+  buildZoneGrid(currentZone)
+
+  // Update zone indicator
+  if (zoneIndicator) {
+    zoneIndicator.textContent = currentZone.name
+  }
+
+  console.log(`Now in: ${currentZone.name}`)
+}
+
+// Initial grid build
+buildZoneGrid(currentZone)
 
 // Handle window resize
 window.addEventListener('resize', () => {
@@ -148,7 +206,7 @@ const mouse = new THREE.Vector2()
 
 // Track currently selected tile for visual feedback
 let selectedTile: THREE.Mesh | null = null
-const highlightColor = 0x7a9f7a // Light green highlight
+const highlightColor = 0xffffff // White highlight for selection
 
 // Handle click events
 renderer.domElement.addEventListener('click', (event: MouseEvent) => {
@@ -169,19 +227,28 @@ renderer.domElement.addEventListener('click', (event: MouseEvent) => {
 
   if (intersects.length > 0) {
     const clickedTile = intersects[0].object as THREE.Mesh
-    const { gridX, gridY } = clickedTile.userData
+    const { gridX, gridY, isEdge, edgeDirection, originalColor } = clickedTile.userData
 
-    // Reset previous selection
+    // Check if this is an edge tile that should trigger navigation
+    if (isEdge && edgeDirection) {
+      const targetZone = currentZone.connections[edgeDirection as keyof Zone['connections']]
+      if (targetZone) {
+        navigateToZone(targetZone)
+        return
+      }
+    }
+
+    // Reset previous selection to its original color
     if (selectedTile && selectedTile !== clickedTile) {
-      const prevColorIndex = (selectedTile.userData.gridX + selectedTile.userData.gridY) % tileColors.length
-      ;(selectedTile.material as THREE.MeshBasicMaterial).color.setHex(tileColors[prevColorIndex])
+      const prevOriginalColor = selectedTile.userData.originalColor
+      ;(selectedTile.material as THREE.MeshBasicMaterial).color.setHex(prevOriginalColor)
     }
 
     // Highlight clicked tile
     ;(clickedTile.material as THREE.MeshBasicMaterial).color.setHex(highlightColor)
     selectedTile = clickedTile
 
-    console.log(`Tile clicked: (${gridX}, ${gridY})`)
+    console.log(`Tile clicked: (${gridX}, ${gridY}) in ${currentZone.name}`)
   }
 })
 
@@ -193,4 +260,4 @@ function animate() {
 
 animate()
 
-console.log('Stonekettle ready - Isometric grid rendered (' + GRID_SIZE + 'x' + GRID_SIZE + ' tiles)')
+console.log(`Stonekettle ready - Starting in ${currentZone.name} (${GRID_SIZE}x${GRID_SIZE} grid)`)

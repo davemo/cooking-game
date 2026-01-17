@@ -18,10 +18,23 @@
         width: 100vw;
         height: 100vh;
       }
+      #zone-indicator {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: 'Courier New', monospace;
+        font-size: 24px;
+        color: #e0d0c0;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        pointer-events: none;
+        z-index: 100;
+      }
     </style>
   </head>
   <body>
     <div id="app"></div>
+    <div id="zone-indicator">Kitchen</div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -130,3 +130,34 @@
 
 ---
 
+### Commit: (pending) - Zone map with distinct areas (PRD #8)
+- Created zone data system with 5 zones: Kitchen, Crystal Cave, Wet Grotto, Ember Pit, Mushroom Forest
+- Each zone has unique color palette for visual distinction
+- Kitchen starts as the central hub with connections to all 4 other zones
+- Edge tiles highlight brighter to indicate navigation points
+- Clicking edge tiles navigates to connected zones
+- Zone name indicator UI shows current location
+
+**Files created:**
+- src/game/data/zones.ts - Zone definitions, connections, color palettes, edge detection
+
+**Files modified:**
+- src/main.ts - Zone state, buildZoneGrid(), navigateToZone(), zone-aware click handler
+- index.html - Added #zone-indicator UI element
+
+**Technical notes:**
+- Zones defined as Record<ZoneId, Zone> with connections property for navigation graph
+- getEdgeDirection() determines which edge a tile is on (excluding corners)
+- Edge tiles with valid connections get 15% lightness boost via HSL offset
+- Grid rebuilt on zone change with proper memory cleanup (geometry/material disposal)
+
+**Verification (via Chrome DevTools MCP):**
+- Kitchen renders with brown/wood tones as starting area
+- Wet Grotto renders with teal/water tones (visually distinct)
+- Clicking edge tiles triggers navigation and zone change
+- Zone indicator updates correctly
+
+**Next:** PRD #9 - Ingredient nodes appear in zones
+
+---
+
