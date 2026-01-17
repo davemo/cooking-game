@@ -9,7 +9,7 @@
       "vite.config.ts present",
       "src/main.ts entry point exists"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": 2,
@@ -20,7 +20,7 @@
       "@types/three in devDependencies",
       "node_modules contains three"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": 3,
@@ -33,7 +33,7 @@
       "public/assets/sprites/ directory exists",
       "index.html references main.ts"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": 4,
@@ -45,7 +45,7 @@
       "http://localhost:5173 loads index.html",
       "HMR works (changes reflect without refresh)"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": 5,

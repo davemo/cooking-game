@@ -39,3 +39,23 @@
 
 ---
 
+### Commit: 0d2bcb5 - scaffold vite + typescript + three.js project
+- Initialized Vite + TypeScript project with strict mode
+- Installed three.js and @types/three
+- Created full directory structure per plan.md
+- Dev server verified running at localhost:5173
+- PRD items 1-4 now passing
+
+**Files created:**
+- package.json - deps: vite, typescript, three
+- tsconfig.json - strict mode enabled
+- vite.config.ts - port 5173
+- index.html - dark background, #app container
+- src/main.ts - entry point stub
+- .gitignore - node_modules, dist
+- Directory scaffolds with .gitkeep files
+
+**Package manager:** bun (switched from pnpm)
+
+---
+
