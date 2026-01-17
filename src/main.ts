@@ -123,17 +123,24 @@ function createDiamondGeometry(): THREE.BufferGeometry {
   const halfH = TILE_HEIGHT / 2
 
   const vertices = new Float32Array([
-    // Triangle 1: top, right, bottom
+    // Triangle 1: top, right, bottom (counter-clockwise for front face toward +Z)
     0, halfH, 0,      // top
+    0, -halfH, 0,     // bottom
     halfW, 0, 0,      // right
-    0, -halfH, 0,     // bottom
-    // Triangle 2: top, bottom, left
+    // Triangle 2: top, left, bottom (counter-clockwise)
     0, halfH, 0,      // top
-    0, -halfH, 0,     // bottom
-    -halfW, 0, 0      // left
+    -halfW, 0, 0,     // left
+    0, -halfH, 0      // bottom
+  ])
+
+  // Normals facing +Z (toward camera)
+  const normals = new Float32Array([
+    0, 0, 1,  0, 0, 1,  0, 0, 1,  // Triangle 1
+    0, 0, 1,  0, 0, 1,  0, 0, 1   // Triangle 2
   ])
 
   geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3))
+  geometry.setAttribute('normal', new THREE.BufferAttribute(normals, 3))
   return geometry
 }
 
@@ -191,6 +198,8 @@ function spawnIngredientNodes(zoneId: ZoneId): void {
 
     // Position above tiles (higher z for reliable raycasting)
     node.position.set(screenPos.x, -screenPos.y, 1)
+    // Rotate to face camera (camera looks down -Z, so circle should face +Z)
+    // CircleGeometry faces +Z by default, which is correct for our camera
 
     // Store ingredient data for click detection
     node.userData = {

@@ -250,3 +250,29 @@
 
 ---
 
+### Commit: (pending) - Inventory UI displays collected items (PRD #12)
+- Verified inventory UI correctly displays collected items
+- Fixed raycaster intersection issues with custom BufferGeometry
+- Added normals to diamond tile geometry for proper raycasting
+- Corrected triangle winding order for front-face detection
+
+**Files modified:**
+- src/main.ts - Added normals to createDiamondGeometry(), fixed triangle winding
+
+**Technical notes:**
+- Custom BufferGeometry requires explicit normals for raycaster intersection
+- Triangle winding must be counter-clockwise for front face toward camera
+- Normals set to (0, 0, 1) to face +Z (toward OrthographicCamera at z=10)
+- CircleGeometry for ingredients has proper normals by default
+
+**Verification (via Chrome DevTools MCP):**
+- Navigated to Crystal Cave from Kitchen
+- Clicked on Crystal Salt ingredient node at calculated world position
+- Node disappeared, inventory updated to "1/8"
+- First inventory slot displays light blue (Crystal Salt color)
+- Slot has tooltip showing "Crystal Salt"
+
+**Next:** PRD #13 - Inventory enforces 8-item maximum
+
+---
+
