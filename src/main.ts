@@ -2,6 +2,7 @@
 import * as THREE from 'three'
 import { zones, getEdgeDirection, type ZoneId, type Zone } from './game/data/zones'
 import { generateIngredientSpawns, type Ingredient } from './game/data/ingredients'
+import { findRecipe, DWARF_SLOP } from './game/data/recipes'
 
 console.log('Stonekettle initializing...')
 
@@ -334,6 +335,9 @@ const craftingUI = document.getElementById('crafting-ui')
 const craftSlot0 = document.getElementById('craft-slot-0') as HTMLElement
 const craftSlot1 = document.getElementById('craft-slot-1') as HTMLElement
 const combineBtn = document.getElementById('combine-btn') as HTMLButtonElement
+const craftingResult = document.getElementById('crafting-result')
+const resultName = document.getElementById('result-name')
+const resultGold = document.getElementById('result-gold')
 
 // Crafting slots state (null = empty, Ingredient = filled)
 const craftingSlots: (Ingredient | null)[] = [null, null]
@@ -395,6 +399,9 @@ function selectInventoryItem(index: number): void {
 
 // Place selected ingredient in crafting slot
 function placeInCraftingSlot(slotIndex: number): void {
+  // Hide any previous crafting result when modifying slots
+  hideCraftingResult()
+
   // If slot already has ingredient, return it to inventory
   if (craftingSlots[slotIndex]) {
     const returnedIngredient = craftingSlots[slotIndex]!
@@ -448,6 +455,69 @@ function setupCraftingClickHandlers(): void {
   }
 }
 
+// Show crafting result
+function showCraftingResult(name: string, goldValue: number, isSlop: boolean): void {
+  if (craftingResult && resultName && resultGold) {
+    resultName.textContent = name
+    resultGold.textContent = `${goldValue} gold`
+    craftingResult.classList.add('visible')
+    if (isSlop) {
+      craftingResult.classList.add('slop')
+    } else {
+      craftingResult.classList.remove('slop')
+    }
+  }
+}
+
+// Hide crafting result
+function hideCraftingResult(): void {
+  if (craftingResult) {
+    craftingResult.classList.remove('visible')
+    craftingResult.classList.remove('slop')
+  }
+}
+
+// Combine ingredients in crafting slots
+function combineIngredients(): void {
+  const ingredient1 = craftingSlots[0]
+  const ingredient2 = craftingSlots[1]
+
+  if (!ingredient1 || !ingredient2) {
+    console.log('Cannot combine: need ingredients in both slots')
+    return
+  }
+
+  // Look up the recipe
+  const recipe = findRecipe(ingredient1.id, ingredient2.id)
+
+  if (recipe) {
+    // Valid recipe found!
+    console.log(`Crafted: ${recipe.name} (${recipe.goldValue} gold)`)
+    showCraftingResult(recipe.name, recipe.goldValue, false)
+  } else {
+    // No valid recipe - produce Dwarf Slop
+    console.log(`No recipe found for ${ingredient1.name} + ${ingredient2.name} - made ${DWARF_SLOP.name}`)
+    showCraftingResult(DWARF_SLOP.name, DWARF_SLOP.goldValue, true)
+  }
+
+  // Clear crafting slots (ingredients consumed)
+  craftingSlots[0] = null
+  craftingSlots[1] = null
+  updateCraftingSlots()
+}
+
+// Setup combine button click handler
+function setupCombineHandler(): void {
+  if (combineBtn) {
+    combineBtn.addEventListener('click', () => {
+      // Only combine if both slots are filled
+      if (craftingSlots[0] && craftingSlots[1]) {
+        combineIngredients()
+      }
+    })
+  }
+}
+
 // Navigate to a new zone
 function navigateToZone(zoneId: ZoneId): void {
   if (zoneId === currentZoneId) return
@@ -483,6 +553,7 @@ updateCraftingSlots()
 // Setup click handlers for inventory and crafting
 setupInventoryClickHandlers()
 setupCraftingClickHandlers()
+setupCombineHandler()
 
 // Handle window resize
 window.addEventListener('resize', () => {

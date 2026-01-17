@@ -183,7 +183,7 @@
       "Verify result shows dish name (not slop)",
       "Result has gold value displayed"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": 17,

@@ -153,6 +153,39 @@
         background: #5a6a5a;
         border-color: #7a9a7a;
       }
+      /* Crafting result display */
+      #crafting-result {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 12px 16px;
+        background: rgba(40, 50, 40, 0.95);
+        border: 2px solid #6a8a6a;
+        border-radius: 6px;
+        margin-top: 8px;
+      }
+      #crafting-result.visible {
+        display: flex;
+      }
+      #result-name {
+        font-family: 'Courier New', monospace;
+        font-size: 14px;
+        color: #c0e0c0;
+        text-align: center;
+      }
+      #result-gold {
+        font-family: 'Courier New', monospace;
+        font-size: 12px;
+        color: #ffd700;
+      }
+      #crafting-result.slop {
+        background: rgba(50, 40, 35, 0.95);
+        border-color: #8a7a6a;
+      }
+      #crafting-result.slop #result-name {
+        color: #b0a090;
+      }
     </style>
   </head>
   <body>
@@ -166,6 +199,10 @@
         <div class="crafting-slot" id="craft-slot-1" data-slot="1"></div>
       </div>
       <button id="combine-btn">Combine</button>
+      <div id="crafting-result">
+        <div id="result-name"></div>
+        <div id="result-gold"></div>
+      </div>
     </div>
     <div id="inventory-count">0/8</div>
     <div id="inventory-bar">

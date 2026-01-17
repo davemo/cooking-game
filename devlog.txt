@@ -375,3 +375,39 @@
 
 ---
 
+### Commit: (pending) - Valid recipe produces named dish (PRD #16)
+- Created recipe system with 15 valid recipes across ingredient combinations
+- Implemented combine button click handler for crafting
+- Added crafting result UI showing dish name and gold value
+- Valid combinations produce named dishes, invalid produce Dwarf Slop (PRD #17)
+
+**Files created:**
+- src/game/data/recipes.ts - Recipe definitions, lookup function, Dwarf Slop fallback
+
+**Files modified:**
+- src/main.ts - Import recipes, combineIngredients(), showCraftingResult(), setupCombineHandler()
+- index.html - Added #crafting-result UI element with styling
+
+**Recipe system:**
+- 15 valid recipes defined with ingredient pairs (order-independent)
+- Same-zone combos: 8-12 gold (e.g., Salted Lichen Chips, Moss-Wrapped Fish)
+- Cross-zone combos: 14-20 gold (e.g., Crystal Truffle Delicacy, Fire & Ice Bites)
+- Invalid combos produce Dwarf Slop (1 gold)
+
+**Technical notes:**
+- findRecipe() checks both ingredient orderings for match
+- Result UI has .slop class for different styling on invalid combos
+- hideCraftingResult() called when modifying crafting slots
+- Crafting slots cleared after combining (ingredients consumed)
+
+**Verification (via Chrome DevTools MCP):**
+- Added Fire Pepper + Ember Root to inventory
+- Placed both in crafting slots → Combine button enabled
+- Clicked Combine → "Blazing Root Stew" (9 gold) displayed
+- Console: "Crafted: Blazing Root Stew (9 gold)"
+- Crafting slots cleared, result shown with green border
+
+**Next:** PRD #17 - Invalid combo produces Dwarf Slop
+
+---
+
