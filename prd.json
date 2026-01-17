@@ -162,7 +162,7 @@
       "Crafting slots are empty initially",
       "Combine button visible but disabled"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": 15,

@@ -301,3 +301,37 @@
 
 ---
 
+### Commit: (pending) - Kitchen scene shows crafting UI (PRD #14)
+- Added crafting UI panel that displays only in Kitchen zone
+- 2-slot crafting grid with "+" separator between slots
+- Combine button starts disabled (dimmed, cursor: not-allowed)
+- Crafting UI hidden when navigating to other zones
+
+**Files modified:**
+- index.html - Added #crafting-ui HTML and CSS styles
+- src/main.ts - Added crafting state, UI visibility functions, zone-aware updates
+
+**Technical notes:**
+- Crafting UI positioned fixed on right side of screen (right: 40px)
+- Uses display: none/flex toggle via .visible class
+- craftingSlots array tracks Ingredient | null for each slot
+- updateCraftingUIVisibility() called on zone navigation and init
+- updateCraftingSlots() manages slot colors and combine button state
+- Button gets .enabled class when both slots filled (for future PRD #15)
+
+**UI styling:**
+- Dark brown background (rgba(30, 25, 20, 0.95)) matches Kitchen theme
+- Border: 3px solid #8b7355 (warm wood tone)
+- Slots: 50x50px with hover highlight effect
+- Combine button: disabled state at 50% opacity
+
+**Verification (via Chrome DevTools MCP):**
+- Kitchen zone shows crafting UI on right side
+- Crystal Cave hides crafting UI
+- Returning to Kitchen re-shows crafting UI
+- Slots start empty, combine button disabled
+
+**Next:** PRD #15 - Place ingredients in crafting slots
+
+---
+

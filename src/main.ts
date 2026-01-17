@@ -322,6 +322,52 @@ function buildZoneGrid(zone: Zone): void {
 // Zone indicator UI element
 const zoneIndicator = document.getElementById('zone-indicator')
 
+// Crafting UI elements
+const craftingUI = document.getElementById('crafting-ui')
+const craftSlot0 = document.getElementById('craft-slot-0') as HTMLElement
+const craftSlot1 = document.getElementById('craft-slot-1') as HTMLElement
+const combineBtn = document.getElementById('combine-btn') as HTMLButtonElement
+
+// Crafting slots state (null = empty, Ingredient = filled)
+const craftingSlots: (Ingredient | null)[] = [null, null]
+
+// Update crafting UI visibility based on current zone
+function updateCraftingUIVisibility(): void {
+  if (craftingUI) {
+    if (currentZoneId === 'kitchen') {
+      craftingUI.classList.add('visible')
+    } else {
+      craftingUI.classList.remove('visible')
+    }
+  }
+}
+
+// Update crafting slots visual state
+function updateCraftingSlots(): void {
+  const slots = [craftSlot0, craftSlot1]
+  slots.forEach((slotEl, index) => {
+    const ingredient = craftingSlots[index]
+    if (ingredient) {
+      slotEl.style.backgroundColor = `#${ingredient.color.toString(16).padStart(6, '0')}`
+      slotEl.classList.add('filled')
+      slotEl.title = ingredient.name
+    } else {
+      slotEl.style.backgroundColor = '#2a2a3e'
+      slotEl.classList.remove('filled')
+      slotEl.title = 'Empty - Click to place ingredient'
+    }
+  })
+
+  // Update combine button state
+  if (combineBtn) {
+    if (craftingSlots[0] && craftingSlots[1]) {
+      combineBtn.classList.add('enabled')
+    } else {
+      combineBtn.classList.remove('enabled')
+    }
+  }
+}
+
 // Navigate to a new zone
 function navigateToZone(zoneId: ZoneId): void {
   if (zoneId === currentZoneId) return
@@ -340,12 +386,19 @@ function navigateToZone(zoneId: ZoneId): void {
     zoneIndicator.textContent = currentZone.name
   }
 
+  // Update crafting UI visibility
+  updateCraftingUIVisibility()
+
   console.log(`Now in: ${currentZone.name}`)
 }
 
 // Initial grid build
 buildZoneGrid(currentZone)
 spawnIngredientNodes(currentZoneId)
+
+// Initialize crafting UI
+updateCraftingUIVisibility()
+updateCraftingSlots()
 
 // Handle window resize
 window.addEventListener('resize', () => {
