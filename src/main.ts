@@ -19,10 +19,17 @@ function updateInventoryUI(): void {
       slotEl.style.backgroundColor = `#${item.color.toString(16).padStart(6, '0')}`
       slotEl.title = item.name
       slotEl.textContent = ''
+      // Show selection state
+      if (selectedInventoryIndex === index) {
+        slotEl.classList.add('selected')
+      } else {
+        slotEl.classList.remove('selected')
+      }
     } else {
       slotEl.style.backgroundColor = '#2a2a3e'
       slotEl.title = 'Empty'
       slotEl.textContent = ''
+      slotEl.classList.remove('selected')
     }
   })
 
@@ -331,6 +338,9 @@ const combineBtn = document.getElementById('combine-btn') as HTMLButtonElement
 // Crafting slots state (null = empty, Ingredient = filled)
 const craftingSlots: (Ingredient | null)[] = [null, null]
 
+// Track selected inventory slot for placing in crafting
+let selectedInventoryIndex: number | null = null
+
 // Update crafting UI visibility based on current zone
 function updateCraftingUIVisibility(): void {
   if (craftingUI) {
@@ -368,6 +378,76 @@ function updateCraftingSlots(): void {
   }
 }
 
+// Select an inventory item for placement
+function selectInventoryItem(index: number): void {
+  if (index >= inventory.length) return
+
+  // Toggle selection if clicking same slot
+  if (selectedInventoryIndex === index) {
+    selectedInventoryIndex = null
+    console.log('Deselected inventory item')
+  } else {
+    selectedInventoryIndex = index
+    console.log(`Selected ${inventory[index].name} from inventory`)
+  }
+  updateInventoryUI()
+}
+
+// Place selected ingredient in crafting slot
+function placeInCraftingSlot(slotIndex: number): void {
+  // If slot already has ingredient, return it to inventory
+  if (craftingSlots[slotIndex]) {
+    const returnedIngredient = craftingSlots[slotIndex]!
+    inventory.push(returnedIngredient)
+    craftingSlots[slotIndex] = null
+    console.log(`Returned ${returnedIngredient.name} to inventory`)
+    updateInventoryUI()
+    updateCraftingSlots()
+  }
+
+  // If no inventory item selected, nothing more to do
+  if (selectedInventoryIndex === null) return
+
+  // Get the selected ingredient
+  const ingredient = inventory[selectedInventoryIndex]
+  if (!ingredient) return
+
+  // Remove from inventory and place in crafting slot
+  inventory.splice(selectedInventoryIndex, 1)
+  craftingSlots[slotIndex] = ingredient
+
+  console.log(`Placed ${ingredient.name} in crafting slot ${slotIndex + 1}`)
+
+  // Clear selection
+  selectedInventoryIndex = null
+
+  updateInventoryUI()
+  updateCraftingSlots()
+}
+
+// Setup inventory click handlers
+function setupInventoryClickHandlers(): void {
+  const inventorySlots = document.querySelectorAll('.inventory-slot')
+  inventorySlots.forEach((slot, index) => {
+    slot.addEventListener('click', () => {
+      // Only allow selection in Kitchen zone
+      if (currentZoneId === 'kitchen') {
+        selectInventoryItem(index)
+      }
+    })
+  })
+}
+
+// Setup crafting slot click handlers
+function setupCraftingClickHandlers(): void {
+  if (craftSlot0) {
+    craftSlot0.addEventListener('click', () => placeInCraftingSlot(0))
+  }
+  if (craftSlot1) {
+    craftSlot1.addEventListener('click', () => placeInCraftingSlot(1))
+  }
+}
+
 // Navigate to a new zone
 function navigateToZone(zoneId: ZoneId): void {
   if (zoneId === currentZoneId) return
@@ -399,6 +479,10 @@ spawnIngredientNodes(currentZoneId)
 // Initialize crafting UI
 updateCraftingUIVisibility()
 updateCraftingSlots()
+
+// Setup click handlers for inventory and crafting
+setupInventoryClickHandlers()
+setupCraftingClickHandlers()
 
 // Handle window resize
 window.addEventListener('resize', () => {

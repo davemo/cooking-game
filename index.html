@@ -49,6 +49,15 @@
         background: #2a2a3e;
         border: 2px solid #3a3a4e;
         border-radius: 4px;
+        cursor: pointer;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      .inventory-slot:hover {
+        border-color: #5a5a6e;
+      }
+      .inventory-slot.selected {
+        border-color: #7aff7a;
+        box-shadow: 0 0 8px #7aff7a;
       }
       #inventory-count {
         position: fixed;

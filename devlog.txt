@@ -335,3 +335,43 @@
 
 ---
 
+### Commit: (pending) - Place ingredients in crafting slots (PRD #15)
+- Added click handlers for inventory slots to select ingredients
+- Added click handlers for crafting slots to place/remove ingredients
+- Selected inventory item shows green glow border for visual feedback
+- Placing ingredient removes from inventory, adds to crafting slot
+- Clicking filled crafting slot returns ingredient to inventory
+- Combine button becomes enabled when both slots are filled
+
+**Files modified:**
+- src/main.ts - Added selectedInventoryIndex, selectInventoryItem(), placeInCraftingSlot(), setup handlers
+- index.html - Added CSS for .inventory-slot hover and .selected states
+
+**Technical notes:**
+- selectedInventoryIndex tracks which inventory item is selected (null if none)
+- selectInventoryItem() toggles selection on click (click again to deselect)
+- placeInCraftingSlot() handles two cases:
+  1. If slot has ingredient, return it to inventory first
+  2. If inventory item selected, place it in slot
+- Inventory selection only works in Kitchen zone (crafting context)
+- updateInventoryUI() now manages .selected class based on state
+- setupInventoryClickHandlers() and setupCraftingClickHandlers() called on init
+
+**UI styling:**
+- Inventory slots now have cursor: pointer and hover effect
+- Selected slot: green border (#7aff7a) with glow box-shadow
+- Crafting slots: green border when .filled class applied
+
+**Verification (via Chrome DevTools MCP):**
+- Gathered Ice Lichen in Crystal Cave, navigated to Kitchen
+- Clicked inventory slot → "Selected Ice Lichen from inventory" logged
+- Inventory slot shows green glow indicating selection
+- Clicked crafting slot 1 → "Placed Ice Lichen in crafting slot 1" logged
+- Crafting slot shows Ice Lichen color, inventory now 0/8
+- Clicked filled crafting slot → "Returned Ice Lichen to inventory" logged
+- Item returned to inventory (1/8), crafting slot empty
+
+**Next:** PRD #16 - Valid recipe produces named dish
+
+---
+

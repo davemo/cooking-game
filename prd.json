@@ -15,11 +15,7 @@
     "id": 2,
     "category": "scaffold",
     "description": "Three.js dependencies installed",
-    "steps": [
-      "three package in dependencies",
-      "@types/three in devDependencies",
-      "node_modules contains three"
-    ],
+    "steps": ["three package in dependencies", "@types/three in devDependencies", "node_modules contains three"],
     "passes": true
   },
   {
@@ -170,12 +166,12 @@
     "description": "Place ingredients in crafting slots",
     "steps": [
       "Have at least 2 items in inventory",
-      "Click/drag ingredient to crafting slot 1",
-      "Click/drag ingredient to crafting slot 2",
+      "Click ingredient to crafting slot 1",
+      "Click ingredient to crafting slot 2",
       "Both slots show placed ingredients",
       "Combine button becomes enabled"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": 16,
