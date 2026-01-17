@@ -195,3 +195,35 @@
 
 ---
 
+### Commit: (pending) - Click-to-gather adds items to inventory (PRD #10)
+- Implemented inventory system with 8-slot maximum capacity
+- Added inventory bar UI at bottom of screen with colored slots
+- Click detection prioritizes ingredient nodes over grid tiles
+- Gathering removes node from scene and adds ingredient to inventory
+- Inventory UI updates dynamically with item colors and count
+
+**Files modified:**
+- src/main.ts - Inventory system, gather mechanics, raycaster priority for nodes
+- index.html - Inventory bar CSS and HTML structure
+
+**Technical notes:**
+- Switched from custom BufferGeometry to THREE.CircleGeometry for reliable raycasting
+- Ingredient nodes positioned at z=1 (vs tiles at z=0) for proper intersection ordering
+- Raycaster checks ingredient meshes first, falls through to tiles if no hit
+- Proper cleanup: geometry/material disposal on gather, splice from spawns array
+
+**Key learnings:**
+- Custom triangle-fan geometry didn't raycast properly with OrthographicCamera
+- THREE.CircleGeometry has proper normals for raycaster intersection
+- Z-position affects ray intersection order in orthographic projection
+
+**Verification (via Chrome DevTools MCP):**
+- Navigated to Crystal Cave, clicked ingredient node
+- Node disappeared, inventory updated to 1/8
+- First inventory slot shows ingredient color (blue for Crystal Salt)
+- Console confirms: "Added Crystal Salt to inventory (1/8)"
+
+**Next:** PRD #11 - Zone navigation (already implemented in PRD #8, verify and mark passing)
+
+---
+

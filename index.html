@@ -30,11 +30,52 @@
         pointer-events: none;
         z-index: 100;
       }
+      #inventory-bar {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+        padding: 12px;
+        background: rgba(20, 20, 30, 0.9);
+        border: 2px solid #4a4a5e;
+        border-radius: 8px;
+        z-index: 100;
+      }
+      .inventory-slot {
+        width: 40px;
+        height: 40px;
+        background: #2a2a3e;
+        border: 2px solid #3a3a4e;
+        border-radius: 4px;
+      }
+      #inventory-count {
+        position: fixed;
+        bottom: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: 'Courier New', monospace;
+        font-size: 14px;
+        color: #a0a0b0;
+        z-index: 100;
+      }
     </style>
   </head>
   <body>
     <div id="app"></div>
     <div id="zone-indicator">Kitchen</div>
+    <div id="inventory-count">0/8</div>
+    <div id="inventory-bar">
+      <div class="inventory-slot"></div>
+      <div class="inventory-slot"></div>
+      <div class="inventory-slot"></div>
+      <div class="inventory-slot"></div>
+      <div class="inventory-slot"></div>
+      <div class="inventory-slot"></div>
+      <div class="inventory-slot"></div>
+      <div class="inventory-slot"></div>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -5,6 +5,67 @@ import { generateIngredientSpawns, type Ingredient } from './game/data/ingredien
 
 console.log('Stonekettle initializing...')
 
+// Inventory system
+const MAX_INVENTORY_SIZE = 8
+const inventory: Ingredient[] = []
+
+// Update inventory UI
+function updateInventoryUI(): void {
+  const inventorySlots = document.querySelectorAll('.inventory-slot')
+  inventorySlots.forEach((slot, index) => {
+    const slotEl = slot as HTMLElement
+    if (index < inventory.length) {
+      const item = inventory[index]
+      slotEl.style.backgroundColor = `#${item.color.toString(16).padStart(6, '0')}`
+      slotEl.title = item.name
+      slotEl.textContent = ''
+    } else {
+      slotEl.style.backgroundColor = '#2a2a3e'
+      slotEl.title = 'Empty'
+      slotEl.textContent = ''
+    }
+  })
+
+  // Update count display
+  const countEl = document.getElementById('inventory-count')
+  if (countEl) {
+    countEl.textContent = `${inventory.length}/${MAX_INVENTORY_SIZE}`
+  }
+}
+
+// Add ingredient to inventory
+function addToInventory(ingredient: Ingredient): boolean {
+  if (inventory.length >= MAX_INVENTORY_SIZE) {
+    console.log('Inventory full!')
+    return false
+  }
+  inventory.push(ingredient)
+  console.log(`Added ${ingredient.name} to inventory (${inventory.length}/${MAX_INVENTORY_SIZE})`)
+  updateInventoryUI()
+  return true
+}
+
+// Gather ingredient from node
+function gatherIngredient(spawnIndex: number): void {
+  const spawn = currentIngredientSpawns[spawnIndex]
+  if (!spawn) return
+
+  const success = addToInventory(spawn.ingredient)
+  if (success) {
+    // Remove the node from the scene
+    ingredientGroup.remove(spawn.mesh)
+    spawn.mesh.geometry.dispose()
+    if (spawn.mesh.material instanceof THREE.Material) {
+      spawn.mesh.material.dispose()
+    }
+
+    // Remove from spawns array
+    currentIngredientSpawns.splice(spawnIndex, 1)
+
+    console.log(`Gathered ${spawn.ingredient.name}!`)
+  }
+}
+
 // Isometric tile dimensions (2:1 ratio for diamond shape)
 const TILE_WIDTH = 64
 const TILE_HEIGHT = 32
@@ -87,27 +148,9 @@ scene.add(ingredientGroup)
 // Track current ingredient spawns for click detection
 let currentIngredientSpawns: { ingredient: Ingredient, gridX: number, gridY: number, mesh: THREE.Mesh }[] = []
 
-// Create circular sprite geometry for ingredient nodes
-function createIngredientGeometry(radius: number): THREE.BufferGeometry {
-  const segments = 16
-  const geometry = new THREE.BufferGeometry()
-  const vertices: number[] = []
-
-  // Create filled circle using triangle fan
-  for (let i = 0; i < segments; i++) {
-    const angle1 = (i / segments) * Math.PI * 2
-    const angle2 = ((i + 1) / segments) * Math.PI * 2
-
-    // Center vertex
-    vertices.push(0, 0, 0)
-    // Current edge vertex
-    vertices.push(Math.cos(angle1) * radius, Math.sin(angle1) * radius, 0)
-    // Next edge vertex
-    vertices.push(Math.cos(angle2) * radius, Math.sin(angle2) * radius, 0)
-  }
-
-  geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(vertices), 3))
-  return geometry
+// Create circular geometry for ingredient nodes using Three.js built-in
+function createIngredientGeometry(radius: number): THREE.CircleGeometry {
+  return new THREE.CircleGeometry(radius, 16)
 }
 
 // Spawn ingredient nodes for a zone
@@ -146,8 +189,8 @@ function spawnIngredientNodes(zoneId: ZoneId): void {
     })
     const node = new THREE.Mesh(geometry, material)
 
-    // Position slightly above tiles
-    node.position.set(screenPos.x, -screenPos.y, 0.1)
+    // Position above tiles (higher z for reliable raycasting)
+    node.position.set(screenPos.x, -screenPos.y, 1)
 
     // Store ingredient data for click detection
     node.userData = {
@@ -303,6 +346,22 @@ renderer.domElement.addEventListener('click', (event: MouseEvent) => {
 
   // Update raycaster with camera and mouse position
   raycaster.setFromCamera(mouse, camera)
+
+  // First, check for ingredient node clicks
+  const ingredientMeshes = ingredientGroup.children.filter(
+    (child): child is THREE.Mesh => child instanceof THREE.Mesh
+  )
+  const ingredientIntersects = raycaster.intersectObjects(ingredientMeshes, false)
+
+  if (ingredientIntersects.length > 0) {
+    const clickedNode = ingredientIntersects[0].object as THREE.Mesh
+    // Find the spawn index for this mesh
+    const spawnIndex = currentIngredientSpawns.findIndex(s => s.mesh === clickedNode)
+    if (spawnIndex !== -1) {
+      gatherIngredient(spawnIndex)
+      return // Don't process tile click
+    }
+  }
 
   // Get all tile meshes (filter out edge lines)
   const tileMeshes = gridGroup.children.filter(
