@@ -227,3 +227,26 @@
 
 ---
 
+### Commit: (pending) - Zone navigation works via edge clicks (PRD #11)
+- Verified zone navigation was already implemented in PRD #8
+- Tested full navigation flow: Kitchen → Crystal Cave → Kitchen
+- Edge tiles correctly trigger navigation to connected zones
+- Scene transitions immediately with new zone colors and nodes
+
+**Verification (via Chrome DevTools MCP):**
+- Started in Kitchen zone (brown tiles, no ingredient nodes)
+- Clicked right edge tile → navigated to Crystal Cave
+- Crystal Cave rendered with blue/teal tiles and 4 ingredient nodes
+- Clicked south edge tile → navigated back to Kitchen
+- Console logs confirmed: "Navigating from Kitchen to Crystal Cave"
+
+**Technical notes:**
+- Navigation already working from PRD #8 implementation
+- Edge detection uses getEdgeDirection() from zones.ts
+- Connections defined in zone data (kitchen connects to all 4 zones)
+- Each foraging zone connects only back to kitchen (hub-and-spoke design)
+
+**Next:** PRD #12 - Inventory UI displays collected items
+
+---
+

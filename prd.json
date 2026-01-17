@@ -126,7 +126,7 @@
       "Verify scene transitions (fade or immediate)",
       "New zone renders with correct nodes"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": 12,
