@@ -276,3 +276,28 @@
 
 ---
 
+### Commit: (pending) - Inventory enforces 8-item maximum (PRD #13)
+- Added visual feedback when attempting to collect items with a full inventory
+- Inventory count turns red (#ff6644) when at capacity (8/8)
+- Inventory bar flashes red when trying to collect with full inventory
+- Collection is prevented (not oldest-replacement strategy)
+
+**Files modified:**
+- src/main.ts - Added showInventoryFullFeedback(), updated updateInventoryUI() with .full class
+- index.html - Added CSS for .full class and fullFlash animation
+
+**Technical notes:**
+- CSS transition on #inventory-count for smooth color change
+- keyframes animation (fullFlash) pulses border-color and box-shadow
+- Animation re-triggered via classList toggle + offsetWidth reflow trick
+- Console logs "Inventory full! Cannot gather more items." for debugging
+
+**UI behavior:**
+- Counter text: gray (#a0a0b0) normally, red (#ff6644) when full
+- Inventory bar: subtle red glow animation on failed gather attempt
+- Prevents silent failure - user gets clear visual feedback
+
+**Next:** PRD #14 - Kitchen scene shows crafting UI
+
+---
+

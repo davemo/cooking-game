@@ -59,6 +59,17 @@
         font-size: 14px;
         color: #a0a0b0;
         z-index: 100;
+        transition: color 0.2s;
+      }
+      #inventory-count.full {
+        color: #ff6644;
+      }
+      #inventory-bar.full-flash {
+        animation: fullFlash 0.3s ease-out;
+      }
+      @keyframes fullFlash {
+        0% { border-color: #ff6644; box-shadow: 0 0 10px #ff6644; }
+        100% { border-color: #4a4a5e; box-shadow: none; }
       }
     </style>
   </head>

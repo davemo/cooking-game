@@ -30,13 +30,32 @@ function updateInventoryUI(): void {
   const countEl = document.getElementById('inventory-count')
   if (countEl) {
     countEl.textContent = `${inventory.length}/${MAX_INVENTORY_SIZE}`
+    // Show warning color when inventory is full
+    if (inventory.length >= MAX_INVENTORY_SIZE) {
+      countEl.classList.add('full')
+    } else {
+      countEl.classList.remove('full')
+    }
   }
+}
+
+// Show inventory full feedback
+function showInventoryFullFeedback(): void {
+  const inventoryBar = document.getElementById('inventory-bar')
+  if (inventoryBar) {
+    // Trigger flash animation
+    inventoryBar.classList.remove('full-flash')
+    // Force reflow to restart animation
+    void inventoryBar.offsetWidth
+    inventoryBar.classList.add('full-flash')
+  }
+  console.log('Inventory full! Cannot gather more items.')
 }
 
 // Add ingredient to inventory
 function addToInventory(ingredient: Ingredient): boolean {
   if (inventory.length >= MAX_INVENTORY_SIZE) {
-    console.log('Inventory full!')
+    showInventoryFullFeedback()
     return false
   }
   inventory.push(ingredient)

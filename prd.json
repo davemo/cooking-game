@@ -150,7 +150,7 @@
       "Verify collection is prevented or oldest replaced",
       "UI shows inventory is full"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": 14,
