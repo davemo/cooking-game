@@ -1,14 +1,262 @@
 [
   {
     "id": 1,
-    "category": "functional",
-    "description": "New chat button creates a fresh conversation",
+    "category": "scaffold",
+    "description": "Vite + TypeScript project initialized",
     "steps": [
-      "Navigate to main interface",
-      "Click the 'New Chat' button",
-      "Verify a new conversation is created",
-      "Check that chat area shows welcome state",
-      "Verify conversation appears in sidebar"
+      "package.json exists with vite and typescript deps",
+      "tsconfig.json configured for strict mode",
+      "vite.config.ts present",
+      "src/main.ts entry point exists"
+    ],
+    "passes": false
+  },
+  {
+    "id": 2,
+    "category": "scaffold",
+    "description": "Three.js dependencies installed",
+    "steps": [
+      "three package in dependencies",
+      "@types/three in devDependencies",
+      "node_modules contains three"
+    ],
+    "passes": false
+  },
+  {
+    "id": 3,
+    "category": "scaffold",
+    "description": "Project structure matches plan",
+    "steps": [
+      "src/game/ directory exists",
+      "src/engine/ directory exists",
+      "src/ui/ directory exists",
+      "public/assets/sprites/ directory exists",
+      "index.html references main.ts"
+    ],
+    "passes": false
+  },
+  {
+    "id": 4,
+    "category": "scaffold",
+    "description": "Dev server runs at localhost:5173",
+    "steps": [
+      "Run bun run dev or npm run dev",
+      "Server starts without errors",
+      "http://localhost:5173 loads index.html",
+      "HMR works (changes reflect without refresh)"
+    ],
+    "passes": false
+  },
+  {
+    "id": 5,
+    "category": "setup",
+    "description": "Three.js renders with OrthographicCamera",
+    "steps": [
+      "Open http://localhost:5173",
+      "Verify canvas element exists",
+      "Verify Three.js scene renders without errors",
+      "Check console for no WebGL errors"
+    ],
+    "passes": false
+  },
+  {
+    "id": 6,
+    "category": "setup",
+    "description": "Isometric grid renders with placeholder tiles",
+    "steps": [
+      "Open http://localhost:5173",
+      "Verify grid of tiles visible in isometric projection",
+      "Tiles should be diamond-shaped (64x32 ratio)",
+      "Grid should be centered on screen"
+    ],
+    "passes": false
+  },
+  {
+    "id": 7,
+    "category": "setup",
+    "description": "Click detection works with Raycaster",
+    "steps": [
+      "Click on a tile in the grid",
+      "Verify click registers (console log or visual feedback)",
+      "Click coordinates map correctly to grid position"
+    ],
+    "passes": false
+  },
+  {
+    "id": 8,
+    "category": "foraging",
+    "description": "Zone map renders with distinct areas",
+    "steps": [
+      "Verify Kitchen zone is visible as starting area",
+      "See visual distinction between zone types",
+      "Zone edges/borders are clickable for navigation"
+    ],
+    "passes": false
+  },
+  {
+    "id": 9,
+    "category": "foraging",
+    "description": "Ingredient nodes appear in zones",
+    "steps": [
+      "Navigate to a foraging zone (not Kitchen)",
+      "Verify 3-4 ingredient nodes visible as sprites",
+      "Nodes should match zone type (mushrooms in dark zone, etc.)"
+    ],
+    "passes": false
+  },
+  {
+    "id": 10,
+    "category": "foraging",
+    "description": "Click-to-gather adds items to inventory",
+    "steps": [
+      "Click on an ingredient node",
+      "Verify ingredient added to inventory",
+      "Inventory UI updates to show new item",
+      "Node provides feedback (disappears or changes)"
+    ],
+    "passes": false
+  },
+  {
+    "id": 11,
+    "category": "foraging",
+    "description": "Zone navigation works via edge clicks",
+    "steps": [
+      "Start in Kitchen zone",
+      "Click edge to navigate to adjacent zone",
+      "Verify scene transitions (fade or immediate)",
+      "New zone renders with correct nodes"
+    ],
+    "passes": false
+  },
+  {
+    "id": 12,
+    "category": "inventory",
+    "description": "Inventory UI displays collected items",
+    "steps": [
+      "Collect at least one ingredient",
+      "Verify inventory bar visible on screen",
+      "Collected item shows as icon in slot",
+      "Inventory shows correct count"
+    ],
+    "passes": false
+  },
+  {
+    "id": 13,
+    "category": "inventory",
+    "description": "Inventory enforces 8-item maximum",
+    "steps": [
+      "Collect 8 items",
+      "Attempt to collect 9th item",
+      "Verify collection is prevented or oldest replaced",
+      "UI shows inventory is full"
+    ],
+    "passes": false
+  },
+  {
+    "id": 14,
+    "category": "crafting",
+    "description": "Kitchen scene shows crafting UI",
+    "steps": [
+      "Navigate to Kitchen zone",
+      "Verify 2-slot crafting grid visible",
+      "Crafting slots are empty initially",
+      "Combine button visible but disabled"
+    ],
+    "passes": false
+  },
+  {
+    "id": 15,
+    "category": "crafting",
+    "description": "Place ingredients in crafting slots",
+    "steps": [
+      "Have at least 2 items in inventory",
+      "Click/drag ingredient to crafting slot 1",
+      "Click/drag ingredient to crafting slot 2",
+      "Both slots show placed ingredients",
+      "Combine button becomes enabled"
+    ],
+    "passes": false
+  },
+  {
+    "id": 16,
+    "category": "crafting",
+    "description": "Valid recipe produces named dish",
+    "steps": [
+      "Place two ingredients that form valid recipe",
+      "Click Combine button",
+      "Verify result shows dish name (not slop)",
+      "Result has gold value displayed"
+    ],
+    "passes": false
+  },
+  {
+    "id": 17,
+    "category": "crafting",
+    "description": "Invalid combo produces Dwarf Slop",
+    "steps": [
+      "Place two ingredients with no valid recipe",
+      "Click Combine button",
+      "Verify result is 'Dwarf Slop'",
+      "Slop shows 1 gold value"
+    ],
+    "passes": false
+  },
+  {
+    "id": 18,
+    "category": "recipes",
+    "description": "New recipe discovery shows feedback",
+    "steps": [
+      "Craft a recipe for the first time",
+      "Verify 'New Recipe!' message appears",
+      "Visual/audio feedback on discovery",
+      "Recipe marked as discovered"
+    ],
+    "passes": false
+  },
+  {
+    "id": 19,
+    "category": "recipes",
+    "description": "Recipe book tracks discoveries",
+    "steps": [
+      "Open recipe book UI",
+      "Verify discovered recipes are visible",
+      "Undiscovered recipes show as ???",
+      "Counter shows X/20 discovered"
+    ],
+    "passes": false
+  },
+  {
+    "id": 20,
+    "category": "recipes",
+    "description": "Win condition triggers when all recipes found",
+    "steps": [
+      "Discover all valid recipes",
+      "Verify win screen appears",
+      "Win screen shows completion message",
+      "Option to restart or continue"
+    ],
+    "passes": false
+  },
+  {
+    "id": 21,
+    "category": "polish",
+    "description": "Pixel art sprites replace placeholders",
+    "steps": [
+      "Verify ingredient sprites are pixel art",
+      "Zone tiles have distinct visual themes",
+      "UI elements match art style"
+    ],
+    "passes": false
+  },
+  {
+    "id": 22,
+    "category": "polish",
+    "description": "Title screen displays on load",
+    "steps": [
+      "Open http://localhost:5173",
+      "Verify title screen shows game name",
+      "Start button visible and clickable",
+      "Clicking Start begins game"
     ],
     "passes": false
   }
