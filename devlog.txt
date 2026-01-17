@@ -79,3 +79,29 @@
 
 ---
 
+### Commit: (pending) - Isometric grid with placeholder tiles (PRD #6)
+- Implemented 7x7 isometric grid with diamond-shaped tiles
+- Tiles use 64x32 pixel ratio (2:1) for proper isometric projection
+- Grid is centered on screen using centerOffset calculation
+- Added tile borders for visual definition
+- Color palette with 5 green variations for natural look
+
+**Files modified:**
+- src/main.ts - Added gridToScreen(), createDiamondGeometry(), grid rendering loop
+
+**Technical notes:**
+- Isometric formula: x = (gx - gy) * (TILE_WIDTH/2), y = (gx + gy) * (TILE_HEIGHT/2)
+- Y-axis negated for proper Three.js orientation (y-up)
+- Tiles stored in gridGroup with userData containing grid coords
+- View size increased to 300 for proper tile visibility
+
+**Verification:**
+- Grid renders correctly in browser
+- Tiles are diamond-shaped
+- Grid centered on screen
+- No console errors (only favicon 404)
+
+**Next:** PRD #7 - Click detection with Raycaster
+
+---
+

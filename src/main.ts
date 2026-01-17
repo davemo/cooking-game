@@ -3,13 +3,29 @@ import * as THREE from 'three'
 
 console.log('Stonekettle initializing...')
 
+// Isometric tile dimensions (2:1 ratio for diamond shape)
+const TILE_WIDTH = 64
+const TILE_HEIGHT = 32
+
+// Grid size
+const GRID_SIZE = 7 // 7x7 grid
+
+// Convert grid coordinates to screen (isometric) coordinates
+function gridToScreen(gridX: number, gridY: number): { x: number; y: number } {
+  return {
+    x: (gridX - gridY) * (TILE_WIDTH / 2),
+    y: (gridX + gridY) * (TILE_HEIGHT / 2)
+  }
+}
+
 // Scene setup
 const scene = new THREE.Scene()
 scene.background = new THREE.Color(0x1a1a2e)
 
 // OrthographicCamera for isometric 2D rendering
+// Use pixel-based view size for precise tile rendering
+const viewSize = 300
 const aspect = window.innerWidth / window.innerHeight
-const viewSize = 10
 const camera = new THREE.OrthographicCamera(
   -viewSize * aspect,
   viewSize * aspect,
@@ -31,11 +47,89 @@ if (app) {
   app.appendChild(renderer.domElement)
 }
 
-// Add a test shape to verify rendering works
-const geometry = new THREE.PlaneGeometry(4, 4)
-const material = new THREE.MeshBasicMaterial({ color: 0x4a4a6a })
-const testPlane = new THREE.Mesh(geometry, material)
-scene.add(testPlane)
+// Create isometric diamond tile geometry
+function createDiamondGeometry(): THREE.BufferGeometry {
+  const geometry = new THREE.BufferGeometry()
+
+  // Diamond shape vertices (top, right, bottom, left)
+  const halfW = TILE_WIDTH / 2
+  const halfH = TILE_HEIGHT / 2
+
+  const vertices = new Float32Array([
+    // Triangle 1: top, right, bottom
+    0, halfH, 0,      // top
+    halfW, 0, 0,      // right
+    0, -halfH, 0,     // bottom
+    // Triangle 2: top, bottom, left
+    0, halfH, 0,      // top
+    0, -halfH, 0,     // bottom
+    -halfW, 0, 0      // left
+  ])
+
+  geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3))
+  return geometry
+}
+
+// Tile color palette for visual variety
+const tileColors = [
+  0x3d5a45, // dark green
+  0x4a6b52, // green
+  0x526b4a, // olive green
+  0x5a7052, // sage
+  0x4a5a42  // muted green
+]
+
+// Create the isometric grid
+const gridGroup = new THREE.Group()
+
+// Center offset: shift grid so center tile is at origin
+const centerOffset = (GRID_SIZE - 1) / 2
+
+for (let gx = 0; gx < GRID_SIZE; gx++) {
+  for (let gy = 0; gy < GRID_SIZE; gy++) {
+    // Get screen position for this grid cell
+    const screenPos = gridToScreen(gx - centerOffset, gy - centerOffset)
+
+    // Create diamond tile
+    const geometry = createDiamondGeometry()
+    const colorIndex = (gx + gy) % tileColors.length
+    const material = new THREE.MeshBasicMaterial({
+      color: tileColors[colorIndex],
+      side: THREE.DoubleSide
+    })
+    const tile = new THREE.Mesh(geometry, material)
+
+    // Position tile
+    tile.position.set(screenPos.x, -screenPos.y, 0) // Negate y for proper isometric orientation
+
+    // Store grid coordinates for later use
+    tile.userData = { gridX: gx, gridY: gy }
+
+    gridGroup.add(tile)
+
+    // Add tile border for definition
+    const edgeGeometry = new THREE.BufferGeometry()
+    const halfW = TILE_WIDTH / 2
+    const halfH = TILE_HEIGHT / 2
+    const edgeVertices = new Float32Array([
+      0, halfH, 0,
+      halfW, 0, 0,
+      halfW, 0, 0,
+      0, -halfH, 0,
+      0, -halfH, 0,
+      -halfW, 0, 0,
+      -halfW, 0, 0,
+      0, halfH, 0
+    ])
+    edgeGeometry.setAttribute('position', new THREE.BufferAttribute(edgeVertices, 3))
+    const edgeMaterial = new THREE.LineBasicMaterial({ color: 0x2a3a2e, linewidth: 1 })
+    const edge = new THREE.LineSegments(edgeGeometry, edgeMaterial)
+    edge.position.set(screenPos.x, -screenPos.y, 0.01) // Slightly in front
+    gridGroup.add(edge)
+  }
+}
+
+scene.add(gridGroup)
 
 // Handle window resize
 window.addEventListener('resize', () => {
@@ -56,4 +150,4 @@ function animate() {
 
 animate()
 
-console.log('Stonekettle ready - Three.js scene initialized with OrthographicCamera')
+console.log('Stonekettle ready - Isometric grid rendered (' + GRID_SIZE + 'x' + GRID_SIZE + ' tiles)')

@@ -69,7 +69,7 @@
       "Tiles should be diamond-shaped (64x32 ratio)",
       "Grid should be centered on screen"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": 7,
