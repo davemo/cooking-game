@@ -1,0 +1,25 @@
+# Dev Log
+
+## 2026-01-17 - Initial Setup
+
+### Commit: [shortsha] - commit message
+- brief note on what was done
+- brief note on what was done
+- brief note on what was done
+
+**Files created:**
+- path/to/file.ts - description
+- path/to/file.ts - description
+- path/to/file.ts - description
+
+**Key features:**
+- feature description
+- feature description
+- feature description
+
+**Decision Log:**
+- note on important decision affecting future development
+- note on important decision affecting future development
+- note on important decision affecting future development
+
+---
