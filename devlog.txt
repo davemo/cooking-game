@@ -1,25 +1,41 @@
 # Dev Log
 
-## 2026-01-17 - Initial Setup
+## 2026-01-17 - Project Bootstrap
 
-### Commit: [shortsha] - commit message
-- brief note on what was done
-- brief note on what was done
-- brief note on what was done
+### Commit: 9df9fec - initial scaffolding for game dev and iteration
+- Created project foundation files for iterative Claude Code development
+- Established game design document with full implementation plan
+- Set up automation script for feature-by-feature development
 
 **Files created:**
-- path/to/file.ts - description
-- path/to/file.ts - description
-- path/to/file.ts - description
+- plan.md - Complete game design doc for "Stonekettle" dwarven foraging game
+- iterate.sh - Shell script to run Claude Code in iterative mode
+- devlog.txt - Development log template
+- prd.json - Initial PRD with placeholder item
 
-**Key features:**
-- feature description
-- feature description
-- feature description
-
-**Decision Log:**
-- note on important decision affecting future development
-- note on important decision affecting future development
-- note on important decision affecting future development
+**Key decisions:**
+- Using Vite + TypeScript + Three.js stack
+- Orthographic camera for isometric 2D rendering
+- HTML/CSS overlays for UI rather than Three.js rendered UI
+- 6 ingredients, ~15-20 valid recipes, win condition = discover all
 
 ---
+
+### Commit: dcfa6ca - initial pass of prd to set foundations based on the planfile
+- Expanded PRD from 1 placeholder item to 22 testable features
+- Organized features by implementation phase
+
+**Files modified:**
+- prd.json - Now contains full feature breakdown
+
+**PRD structure:**
+- IDs 1-4: scaffold (Vite setup, deps, structure, dev server)
+- IDs 5-7: setup (Three.js rendering, isometric grid, click detection)
+- IDs 8-11: foraging (zones, nodes, gathering, navigation)
+- IDs 12-13: inventory (UI, 8-item max)
+- IDs 14-17: crafting (kitchen UI, slots, recipes, slop)
+- IDs 18-20: recipes (discovery feedback, recipe book, win condition)
+- IDs 21-22: polish (pixel art, title screen)
+
+---
+
