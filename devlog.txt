@@ -161,3 +161,37 @@
 
 ---
 
+### Commit: (pending) - Ingredient nodes appear in zones (PRD #9)
+- Created ingredient data system with 8 ingredients across 4 foraging zones
+- Ingredients spawn as colored circular sprites on zone grid
+- Kitchen zone has no ingredient nodes (crafting-only area)
+- Each foraging zone spawns 3-4 nodes matching zone theme
+- Nodes positioned randomly on interior tiles (avoiding edges)
+
+**Files created:**
+- src/game/data/ingredients.ts - Ingredient definitions, zone assignments, spawn logic
+
+**Files modified:**
+- src/main.ts - Added ingredientGroup, spawnIngredientNodes(), node rendering on zone change
+
+**Ingredient assignments:**
+- Crystal Cave: Crystal Salt (0x88ccff), Ice Lichen (0xaaddff)
+- Wet Grotto: Cave Fish (0x66aaaa), Water Moss (0x55aa77)
+- Ember Pit: Fire Pepper (0xff6644), Ember Root (0xdd8844)
+- Mushroom Forest: Cave Mushroom (0x996655), Dark Truffle (0x554433)
+
+**Technical notes:**
+- Nodes rendered as 16-segment circular meshes (radius=12)
+- Positioned at z=0.1 to render above tiles
+- userData stores ingredient reference and grid position for future click handling
+- Spawn positions use seeded randomness based on zone ID for consistency
+
+**Verification (via Chrome DevTools MCP):**
+- Ember Pit shows 4 nodes (Fire Pepper + Ember Root) with red/orange colors
+- Mushroom Forest shows 4 nodes (Cave Mushroom + Dark Truffle) with brown colors
+- Kitchen correctly shows no ingredient nodes
+
+**Next:** PRD #10 - Click-to-gather adds items to inventory
+
+---
+

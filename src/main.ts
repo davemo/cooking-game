@@ -1,6 +1,7 @@
 // Stonekettle - Dwarven Foraging & Cooking Game
 import * as THREE from 'three'
 import { zones, getEdgeDirection, type ZoneId, type Zone } from './game/data/zones'
+import { generateIngredientSpawns, type Ingredient } from './game/data/ingredients'
 
 console.log('Stonekettle initializing...')
 
@@ -78,6 +79,90 @@ function createDiamondGeometry(): THREE.BufferGeometry {
 // Create the isometric grid group
 const gridGroup = new THREE.Group()
 scene.add(gridGroup)
+
+// Create ingredient nodes group (rendered on top of grid)
+const ingredientGroup = new THREE.Group()
+scene.add(ingredientGroup)
+
+// Track current ingredient spawns for click detection
+let currentIngredientSpawns: { ingredient: Ingredient, gridX: number, gridY: number, mesh: THREE.Mesh }[] = []
+
+// Create circular sprite geometry for ingredient nodes
+function createIngredientGeometry(radius: number): THREE.BufferGeometry {
+  const segments = 16
+  const geometry = new THREE.BufferGeometry()
+  const vertices: number[] = []
+
+  // Create filled circle using triangle fan
+  for (let i = 0; i < segments; i++) {
+    const angle1 = (i / segments) * Math.PI * 2
+    const angle2 = ((i + 1) / segments) * Math.PI * 2
+
+    // Center vertex
+    vertices.push(0, 0, 0)
+    // Current edge vertex
+    vertices.push(Math.cos(angle1) * radius, Math.sin(angle1) * radius, 0)
+    // Next edge vertex
+    vertices.push(Math.cos(angle2) * radius, Math.sin(angle2) * radius, 0)
+  }
+
+  geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(vertices), 3))
+  return geometry
+}
+
+// Spawn ingredient nodes for a zone
+function spawnIngredientNodes(zoneId: ZoneId): void {
+  // Clear existing ingredient nodes
+  while (ingredientGroup.children.length > 0) {
+    const child = ingredientGroup.children[0]
+    ingredientGroup.remove(child)
+    if (child instanceof THREE.Mesh) {
+      child.geometry.dispose()
+      if (child.material instanceof THREE.Material) {
+        child.material.dispose()
+      }
+    }
+  }
+  currentIngredientSpawns = []
+
+  // Kitchen has no foraging nodes
+  if (zoneId === 'kitchen') {
+    console.log('Kitchen zone - no ingredient nodes')
+    return
+  }
+
+  const spawns = generateIngredientSpawns(zoneId, GRID_SIZE)
+  console.log(`Spawning ${spawns.length} ingredient nodes in ${zones[zoneId].name}`)
+
+  for (const spawn of spawns) {
+    const screenPos = gridToScreen(spawn.gridX - centerOffset, spawn.gridY - centerOffset)
+
+    // Create ingredient node sprite
+    const radius = 12 // Node size
+    const geometry = createIngredientGeometry(radius)
+    const material = new THREE.MeshBasicMaterial({
+      color: spawn.ingredient.color,
+      side: THREE.DoubleSide
+    })
+    const node = new THREE.Mesh(geometry, material)
+
+    // Position slightly above tiles
+    node.position.set(screenPos.x, -screenPos.y, 0.1)
+
+    // Store ingredient data for click detection
+    node.userData = {
+      isIngredient: true,
+      ingredient: spawn.ingredient,
+      gridX: spawn.gridX,
+      gridY: spawn.gridY
+    }
+
+    ingredientGroup.add(node)
+    currentIngredientSpawns.push({ ...spawn, mesh: node })
+
+    console.log(`  - ${spawn.ingredient.name} at (${spawn.gridX}, ${spawn.gridY})`)
+  }
+}
 
 // Center offset: shift grid so center tile is at origin
 const centerOffset = (GRID_SIZE - 1) / 2
@@ -177,6 +262,7 @@ function navigateToZone(zoneId: ZoneId): void {
   selectedTile = null
 
   buildZoneGrid(currentZone)
+  spawnIngredientNodes(currentZoneId)
 
   // Update zone indicator
   if (zoneIndicator) {
@@ -188,6 +274,7 @@ function navigateToZone(zoneId: ZoneId): void {
 
 // Initial grid build
 buildZoneGrid(currentZone)
+spawnIngredientNodes(currentZoneId)
 
 // Handle window resize
 window.addEventListener('resize', () => {

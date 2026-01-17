@@ -102,7 +102,7 @@
       "Verify 3-4 ingredient nodes visible as sprites",
       "Nodes should match zone type (mushrooms in dark zone, etc.)"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": 10,
