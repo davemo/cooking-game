@@ -63,3 +63,25 @@ export function findRecipe(ingredientId1: string, ingredientId2: string): Recipe
 export function getTotalRecipeCount(): number {
   return recipes.length
 }
+
+// Track discovered recipes
+const discoveredRecipes: Set<string> = new Set()
+
+// Check if a recipe is newly discovered and mark it
+export function checkAndMarkDiscovery(recipeId: string): boolean {
+  if (discoveredRecipes.has(recipeId)) {
+    return false // Already discovered
+  }
+  discoveredRecipes.add(recipeId)
+  return true // New discovery!
+}
+
+// Get count of discovered recipes
+export function getDiscoveredCount(): number {
+  return discoveredRecipes.size
+}
+
+// Check if all recipes are discovered
+export function areAllRecipesDiscovered(): boolean {
+  return discoveredRecipes.size >= recipes.length
+}

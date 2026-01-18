@@ -186,11 +186,80 @@
       #crafting-result.slop #result-name {
         color: #b0a090;
       }
+      /* New recipe discovery overlay */
+      #discovery-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 200;
+        pointer-events: none;
+      }
+      #discovery-overlay.visible {
+        display: flex;
+        animation: overlayFade 2s ease-out forwards;
+      }
+      @keyframes overlayFade {
+        0% { opacity: 1; }
+        70% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+      #discovery-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 24px 48px;
+        background: linear-gradient(135deg, rgba(60, 80, 60, 0.95), rgba(40, 60, 40, 0.95));
+        border: 3px solid #8aaa8a;
+        border-radius: 12px;
+        box-shadow: 0 0 30px rgba(100, 200, 100, 0.5), inset 0 0 20px rgba(100, 200, 100, 0.1);
+        animation: discoveryPop 0.4s ease-out;
+      }
+      @keyframes discoveryPop {
+        0% { transform: scale(0.5); opacity: 0; }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      #discovery-label {
+        font-family: 'Courier New', monospace;
+        font-size: 28px;
+        color: #7aff7a;
+        text-shadow: 0 0 10px #7aff7a, 0 0 20px #4a8a4a;
+        animation: discoveryGlow 1s ease-in-out infinite alternate;
+      }
+      @keyframes discoveryGlow {
+        0% { text-shadow: 0 0 10px #7aff7a, 0 0 20px #4a8a4a; }
+        100% { text-shadow: 0 0 15px #7aff7a, 0 0 30px #4a8a4a, 0 0 40px #3a6a3a; }
+      }
+      #discovery-dish {
+        font-family: 'Courier New', monospace;
+        font-size: 20px;
+        color: #e0f0e0;
+      }
+      #discovery-count {
+        font-family: 'Courier New', monospace;
+        font-size: 14px;
+        color: #a0c0a0;
+        margin-top: 4px;
+      }
     </style>
   </head>
   <body>
     <div id="app"></div>
     <div id="zone-indicator">Kitchen</div>
+    <div id="discovery-overlay">
+      <div id="discovery-content">
+        <div id="discovery-label">New Recipe!</div>
+        <div id="discovery-dish"></div>
+        <div id="discovery-count"></div>
+      </div>
+    </div>
     <div id="crafting-ui">
       <div id="crafting-title">Crafting</div>
       <div id="crafting-slots">

@@ -207,7 +207,7 @@
       "Visual/audio feedback on discovery",
       "Recipe marked as discovered"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": 19,

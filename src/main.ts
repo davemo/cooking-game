@@ -2,7 +2,7 @@
 import * as THREE from 'three'
 import { zones, getEdgeDirection, type ZoneId, type Zone } from './game/data/zones'
 import { generateIngredientSpawns, type Ingredient } from './game/data/ingredients'
-import { findRecipe, DWARF_SLOP } from './game/data/recipes'
+import { findRecipe, DWARF_SLOP, checkAndMarkDiscovery, getDiscoveredCount, getTotalRecipeCount } from './game/data/recipes'
 
 console.log('Stonekettle initializing...')
 
@@ -477,6 +477,31 @@ function hideCraftingResult(): void {
   }
 }
 
+// Discovery overlay elements
+const discoveryOverlay = document.getElementById('discovery-overlay')
+const discoveryDish = document.getElementById('discovery-dish')
+const discoveryCount = document.getElementById('discovery-count')
+
+// Show new recipe discovery feedback
+function showDiscoveryFeedback(dishName: string): void {
+  if (discoveryOverlay && discoveryDish && discoveryCount) {
+    discoveryDish.textContent = dishName
+    discoveryCount.textContent = `${getDiscoveredCount()}/${getTotalRecipeCount()} recipes discovered`
+
+    // Reset and trigger animation
+    discoveryOverlay.classList.remove('visible')
+    void discoveryOverlay.offsetWidth // Force reflow
+    discoveryOverlay.classList.add('visible')
+
+    // Auto-hide after animation
+    setTimeout(() => {
+      discoveryOverlay.classList.remove('visible')
+    }, 2000)
+
+    console.log(`NEW RECIPE DISCOVERED: ${dishName} (${getDiscoveredCount()}/${getTotalRecipeCount()})`)
+  }
+}
+
 // Combine ingredients in crafting slots
 function combineIngredients(): void {
   const ingredient1 = craftingSlots[0]
@@ -494,6 +519,12 @@ function combineIngredients(): void {
     // Valid recipe found!
     console.log(`Crafted: ${recipe.name} (${recipe.goldValue} gold)`)
     showCraftingResult(recipe.name, recipe.goldValue, false)
+
+    // Check if this is a new discovery
+    const isNewDiscovery = checkAndMarkDiscovery(recipe.id)
+    if (isNewDiscovery) {
+      showDiscoveryFeedback(recipe.name)
+    }
   } else {
     // No valid recipe - produce Dwarf Slop
     console.log(`No recipe found for ${ingredient1.name} + ${ingredient2.name} - made ${DWARF_SLOP.name}`)

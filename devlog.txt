@@ -437,3 +437,37 @@
 
 ---
 
+### Commit: (pending) - New recipe discovery shows feedback (PRD #18)
+- Added recipe discovery tracking system using a Set to store discovered recipe IDs
+- Implemented "New Recipe!" overlay UI with animated feedback
+- Discovery only triggers on first-time craft of each recipe
+- Shows dish name and progress counter (e.g., "1/15 recipes discovered")
+
+**Files created/modified:**
+- src/game/data/recipes.ts - Added discoveredRecipes Set, checkAndMarkDiscovery(), getDiscoveredCount(), areAllRecipesDiscovered()
+- src/main.ts - Added showDiscoveryFeedback(), updated combineIngredients() to check discovery
+- index.html - Added #discovery-overlay UI element and CSS animations
+
+**Technical notes:**
+- Discovery overlay uses CSS animations: overlayFade (2s) for fade out, discoveryPop (0.4s) for scale effect
+- Green glowing text (#7aff7a) with pulsing animation for "New Recipe!" label
+- Progress counter shows X/15 format (15 total recipes)
+- checkAndMarkDiscovery() returns boolean: true = new discovery, false = already known
+- Overlay auto-hides after 2 seconds via setTimeout
+
+**UI styling:**
+- Dark semi-transparent background overlay (rgba(0, 0, 0, 0.6))
+- Green gradient panel with glow box-shadow
+- Glowing "New Recipe!" text with animation
+- Dish name in light green, counter in muted green
+
+**Verification (via Chrome DevTools MCP):**
+- Gathered Fire Pepper + Ember Root from Ember Pit
+- Navigated to Kitchen, placed ingredients, clicked Combine
+- "Blazing Root Stew" crafted → "NEW RECIPE DISCOVERED: Blazing Root Stew (1/15)" logged
+- Crafted same recipe again → NO discovery message (correctly tracks as known)
+
+**Next:** PRD #19 - Recipe book tracks discoveries
+
+---
+
