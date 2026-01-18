@@ -4,7 +4,12 @@
       "Bash(bun install:*)",
       "Bash(bun add:*)",
       "Bash(curl:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "WebSearch",
+      "WebFetch(domain:ai.google.dev)",
+      "WebFetch(domain:github.com)",
+      "Bash(sips:*)",
+      "Bash(magick:*)"
     ]
   }
 }

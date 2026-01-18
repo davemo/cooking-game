@@ -471,3 +471,57 @@
 
 ---
 
+### Commit: (pending) - Asset generator CLI tool
+
+- Built Bun CLI tool for generating pixel art assets via Gemini API
+- Created asset manifest (assets.json) with 36 assets across 6 categories
+- Integrated ImageMagick post-processing for proper PNG output
+
+**Files created:**
+- tools/gen.ts - CLI entry point with parseArgs
+- tools/lib/gemini.ts - Gemini API wrapper (gemini-2.5-flash-image model)
+- tools/lib/assets.ts - Asset loader/query functions for assets.json
+- tools/lib/prompts.ts - Extracts system prompt from prompts.md
+- tools/lib/post-process.ts - ImageMagick-based image processing
+- assets.json - 36 asset definitions with generation prompts
+- prompts.md - Pixel art style guide and Nano-Banana system prompt
+- plans/tools-asset-generator.md - Implementation plan
+
+**CLI usage:**
+```bash
+bun run gen cave_mushroom        # Generate by name
+bun run gen 1                    # Generate by ID
+bun run gen --category=ingredient # Generate all in category
+bun run gen --all                # Generate everything
+bun run gen --preview            # Show prompt only
+bun run gen --force              # Regenerate existing
+bun run gen --raw                # Skip post-processing
+```
+
+**Asset categories:**
+- ingredient (8): cave_mushroom, ember_pepper, crystal_salt, etc.
+- dish (9): dwarf_slop, crystal_soup, ember_stew, etc.
+- ui (8): inventory_bar, crafting_grid, recipe_book_bg, etc.
+- tile (5): kitchen, crystal, grotto, ember, mushroom tilesets
+- title (3): game_logo, start_button, title_background
+- effect (2): gather_sparkle, craft_success
+
+**Technical notes:**
+- Gemini returns 1024x1024 images with baked-in checkerboard (no real alpha)
+- Post-processing: flood-fill corners to remove checkerboard → true alpha
+- Resize with nearest-neighbor (-filter Point) preserves pixel art crispness
+- Output: proper PNG with RGBA at requested dimensions (e.g., 32x32)
+
+**Model research:**
+- gemini-3-pro-image-preview: JPEG output, wrong aspect ratio, soft edges
+- gemini-2.5-flash-image: PNG output, square, clean pixel art (chosen)
+- Neither supports true transparency natively - requires post-processing
+
+**Dependencies added:**
+- @google/genai - Gemini SDK
+- ImageMagick (system) - Post-processing
+
+**Next:** Generate remaining assets, integrate into game
+
+---
+
