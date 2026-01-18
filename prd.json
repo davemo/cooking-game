@@ -195,7 +195,7 @@
       "Verify result is 'Dwarf Slop'",
       "Slop shows 1 gold value"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": 18,

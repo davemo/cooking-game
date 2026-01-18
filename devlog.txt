@@ -411,3 +411,29 @@
 
 ---
 
+### Commit: (pending) - Invalid combo produces Dwarf Slop (PRD #17)
+- Verified Dwarf Slop fallback mechanism works for invalid ingredient combinations
+- Tested with Crystal Salt + Ember Root (no valid recipe exists for this pair)
+- Result correctly shows "Dwarf Slop" with 1 gold value
+- UI displays result with appropriate styling (slop class)
+
+**Files modified:**
+- None - functionality was already implemented in PRD #16
+
+**Technical notes:**
+- findRecipe() returns null for invalid combinations
+- combineIngredients() falls back to DWARF_SLOP constant
+- showCraftingResult() applies .slop class for different visual styling
+- Console logs: "No recipe found for [X] + [Y] - made Dwarf Slop"
+
+**Verification (via Chrome DevTools MCP):**
+- Added Crystal Salt + Ember Root to inventory (invalid combo)
+- Placed both in crafting slots → Combine button enabled
+- Clicked Combine → "Dwarf Slop" (1 gold) displayed
+- Console: "No recipe found for Crystal Salt + Ember Root - made Dwarf Slop"
+- Crafting slots cleared, result shown with slop styling
+
+**Next:** PRD #18 - New recipe discovery shows feedback
+
+---
+
