@@ -34,7 +34,7 @@ Options:
   --category=X    Generate all in category (${getCategories().join(", ")})
   --preview       Show prompt only, don't generate
   --force         Regenerate even if file exists
-  --raw           Skip post-processing (no resize/alpha conversion)
+  --process       Post-process image (resize + alpha conversion)
   --help          Show this help message
 
 Examples:
@@ -49,7 +49,7 @@ Examples:
 async function generateAsset(
   asset: Asset,
   systemPrompt: string,
-  options: { preview: boolean; force: boolean; raw: boolean }
+  options: { preview: boolean; force: boolean; process: boolean }
 ): Promise<boolean> {
   const outputPath = getOutputPath(asset);
 
@@ -71,8 +71,8 @@ async function generateAsset(
   try {
     let imageBuffer = await generateImage(systemPrompt, asset.prompt);
 
-    // Post-process unless --raw is specified
-    if (!options.raw) {
+    // Post-process only if --process is specified
+    if (options.process) {
       console.log(`    Post-processing...`);
       const { width, height } = parseDimensions(asset.dimensions);
       imageBuffer = await postProcessImage(imageBuffer, {
@@ -107,7 +107,7 @@ async function main(): Promise<void> {
       category: { type: "string" },
       preview: { type: "boolean", default: false },
       force: { type: "boolean", default: false },
-      raw: { type: "boolean", default: false },
+      process: { type: "boolean", default: false },
       help: { type: "boolean", default: false },
     },
     allowPositionals: true,
@@ -164,7 +164,7 @@ async function main(): Promise<void> {
     const ok = await generateAsset(asset, systemPrompt, {
       preview: values.preview ?? false,
       force: values.force ?? false,
-      raw: values.raw ?? false,
+      process: values.process ?? false,
     });
     if (ok) {
       success++;
