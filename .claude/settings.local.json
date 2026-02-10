@@ -9,7 +9,8 @@
       "WebFetch(domain:ai.google.dev)",
       "WebFetch(domain:github.com)",
       "Bash(sips:*)",
-      "Bash(magick:*)"
+      "Bash(magick:*)",
+      "Bash(find /Users/davemo/code/stinkybeard/public/assets/sprites -name \"*.png\" -exec sh -c 'echo \"\"=== {} ===\"\" && file \"\"{}\"\" && sips -g hasAlpha -g pixelWidth -g pixelHeight \"\"{}\"\"' ;)"
     ]
   }
 }

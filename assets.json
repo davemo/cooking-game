@@ -18,7 +18,7 @@
     "dimensions": "32x32",
     "frames": 1,
     "zone": "ember",
-    "passes": false,
+    "passes": true,
     "prompt": "32x32 sprite, isolated, no ground: Fiery red chili pepper, glowing orange veins, small flame wisps at stem, charred black tip, floating on transparent background."
   },
   {
@@ -29,7 +29,7 @@
     "dimensions": "32x32",
     "frames": 1,
     "zone": "crystal",
-    "passes": false,
+    "passes": true,
     "prompt": "32x32 sprite, isolated, no ground: Geometric salt crystal cluster, pale blue and white facets, sparkle highlights, translucent edges, floating on transparent background."
   },
   {
@@ -40,7 +40,7 @@
     "dimensions": "32x32",
     "frames": 1,
     "zone": "grotto",
-    "passes": false,
+    "passes": true,
     "prompt": "32x32 sprite, isolated, no ground: Pale eyeless cave fish, translucent white-pink body, visible spine, whisker barbels, floating on transparent background."
   },
   {
@@ -51,7 +51,7 @@
     "dimensions": "32x32",
     "frames": 1,
     "zone": "mushroom",
-    "passes": false,
+    "passes": true,
     "prompt": "32x32 sprite, isolated, no ground: Gnarled brown root vegetable, twisted shape, dirt clumps, pale flesh showing at break, floating on transparent background."
   },
   {
@@ -62,7 +62,7 @@
     "dimensions": "32x32",
     "frames": 1,
     "zone": "ember",
-    "passes": false,
+    "passes": true,
     "prompt": "32x32 sprite, isolated, no ground: Clump of orange-red moss, ember glow at base, fuzzy texture, tiny spark particles, floating on transparent background."
   },
   {
@@ -73,7 +73,7 @@
     "dimensions": "32x32",
     "frames": 1,
     "zone": "grotto",
-    "passes": false,
+    "passes": true,
     "prompt": "32x32 sprite, isolated, no ground: Stone flask with pure water, water droplet on rim, teal-blue liquid visible, cork stopper, floating on transparent background."
   },
   {
@@ -84,7 +84,7 @@
     "dimensions": "32x32",
     "frames": 1,
     "zone": "crystal",
-    "passes": false,
+    "passes": true,
     "prompt": "32x32 sprite, isolated, no ground: Cluster of crystalline berries, faceted surfaces like gems, pink-purple hues, tiny leaf, floating on transparent background."
   },
   {
@@ -94,7 +94,7 @@
     "description": "8-slot horizontal inventory container",
     "dimensions": "320x48",
     "frames": 1,
-    "passes": false,
+    "passes": true,
     "prompt": "320x48 UI frame, isolated, no background scene: Horizontal stone inventory bar, 8 recessed slots, iron corner rivets, dwarven rune border, carved granite texture."
   },
   {
@@ -104,7 +104,7 @@
     "description": "Single slot for inventory item, empty and filled states",
     "dimensions": "36x36",
     "frames": 2,
-    "passes": false,
+    "passes": true,
     "prompt": "36x36 UI element, isolated, no background: Stone inventory slot, chiseled recess, iron corner brackets, subtle inner shadow, dwarven craftsmanship."
   },
   {
@@ -114,7 +114,7 @@
     "description": "2-slot crafting area with arrow pointing to result",
     "dimensions": "160x64",
     "frames": 1,
-    "passes": false,
+    "passes": true,
     "prompt": "160x64 UI panel, isolated, no background scene: Two stone slots on left, carved arrow pointing right, result area, anvil motif, forge-inspired design."
   },
   {
@@ -124,7 +124,7 @@
     "description": "Button to combine ingredients, normal/hover/disabled states",
     "dimensions": "64x32",
     "frames": 3,
-    "passes": false,
+    "passes": true,
     "prompt": "64x32 button spritesheet, isolated: Stone button with 'COOK' text, three horizontal states - normal grey, hover gold glow, disabled dark. Iron frame, no background."
   },
   {
@@ -134,7 +134,7 @@
     "description": "Larger slot to display crafted dish result",
     "dimensions": "48x48",
     "frames": 1,
-    "passes": false,
+    "passes": true,
     "prompt": "48x48 UI element, isolated, no background: Ornate stone pedestal slot, golden trim, slightly raised, presentation platter feel."
   },
   {
@@ -144,7 +144,7 @@
     "description": "Open book background for recipe collection",
     "dimensions": "256x192",
     "frames": 1,
-    "passes": false,
+    "passes": true,
     "prompt": "256x192 UI background, isolated object: Open leather-bound recipe book, aged parchment pages, dwarven binding, ink stains, cooking notes visible, no table underneath."
   },
   {
@@ -154,7 +154,7 @@
     "description": "Single recipe entry, discovered vs unknown states",
     "dimensions": "48x48",
     "frames": 2,
-    "passes": false,
+    "passes": true,
     "prompt": "48x48 spritesheet, isolated: Recipe card two states side by side - discovered shows parchment with dish icon, unknown shows dark silhouette with question mark. No background."
   },
   {
@@ -164,7 +164,7 @@
     "description": "Animated 'New!' popup for recipe discovery",
     "dimensions": "48x24",
     "frames": 4,
-    "passes": false,
+    "passes": true,
     "prompt": "48x24 horizontal animation strip, isolated: 'NEW!' badge, golden burst, 4 frames showing sparkle animation, celebratory feel, no background."
   },
   {
@@ -175,7 +175,7 @@
     "dimensions": "32x32",
     "frames": 1,
     "gold_value": 1,
-    "passes": false,
+    "passes": true,
     "prompt": "32x32 sprite, isolated, no ground or table: Unappetizing grey-brown mush in wooden bowl, lumpy texture, sad steam wisp, floating on transparent background."
   },
   {
@@ -190,7 +190,7 @@
       "drip_water"
     ],
     "gold_value": 5,
-    "passes": false,
+    "passes": true,
     "prompt": "32x32 sprite, isolated, no ground or table: Stone bowl of shimmering clear broth, floating salt crystals, prismatic light reflections, delicate steam, floating on transparent background."
   },
   {
@@ -205,7 +205,7 @@
       "stone_root"
     ],
     "gold_value": 8,
-    "passes": false,
+    "passes": true,
     "prompt": "32x32 sprite, isolated, no ground or table: Iron cauldron with bubbling red-orange stew, visible root chunks, heat shimmer, spicy steam, floating on transparent background."
   },
   {
@@ -220,7 +220,7 @@
       "drip_water"
     ],
     "gold_value": 7,
-    "passes": false,
+    "passes": true,
     "prompt": "32x32 sprite, isolated, no ground or table: Creamy white chowder in stone bowl, fish pieces visible, herb garnish, comforting steam, floating on transparent background."
   },
   {
@@ -235,7 +235,7 @@
       "fire_moss"
     ],
     "gold_value": 6,
-    "passes": false,
+    "passes": true,
     "prompt": "32x32 sprite, isolated, no ground or table: Plate of sauteed purple mushrooms, caramelized edges, orange moss garnish, floating on transparent background."
   },
   {
@@ -250,7 +250,7 @@
       "ember_pepper"
     ],
     "gold_value": 6,
-    "passes": false,
+    "passes": true,
     "prompt": "32x32 sprite, isolated, no ground or table: Hearty hash on iron plate, diced root cubes, red pepper pieces, crispy browned edges, floating on transparent background."
   },
   {
@@ -265,7 +265,7 @@
       "crystal_salt"
     ],
     "gold_value": 10,
-    "passes": false,
+    "passes": true,
     "prompt": "32x32 sprite, isolated, no ground or table: Whole pale fish with sparkling crystal salt crust, elegant plating, floating on transparent background."
   },
   {
@@ -280,7 +280,7 @@
       "stone_root"
     ],
     "gold_value": 9,
-    "passes": false,
+    "passes": true,
     "prompt": "32x32 sprite, isolated, no ground or table: Small tart with crystalline berry filling, flaky crust, jewel-like berries on top, floating on transparent background."
   },
   {
@@ -295,7 +295,7 @@
       "ember_pepper"
     ],
     "gold_value": 7,
-    "passes": false,
+    "passes": true,
     "prompt": "32x32 sprite, isolated, no ground or table: Purple mushroom caps stuffed with glowing ember pepper, appetizer presentation, slight char marks, floating on transparent background."
   },
   {
@@ -306,7 +306,7 @@
     "dimensions": "64x32",
     "frames": 5,
     "zone": "kitchen",
-    "passes": false,
+    "passes": true,
     "prompt": "64x32 isometric diamond tile: Kitchen floor, worn brown stone slabs, wood plank accents, flour dust. Diamond shape only, no walls or objects, transparent background outside diamond."
   },
   {
@@ -317,7 +317,7 @@
     "dimensions": "64x32",
     "frames": 5,
     "zone": "crystal",
-    "passes": false,
+    "passes": true,
     "prompt": "64x32 isometric diamond tile: Crystal cave floor, blue-white crystalline surface, embedded gems, icy reflections. Diamond shape only, no walls or objects, transparent background outside diamond."
   },
   {
@@ -328,7 +328,7 @@
     "dimensions": "64x32",
     "frames": 5,
     "zone": "grotto",
-    "passes": false,
+    "passes": true,
     "prompt": "64x32 isometric diamond tile: Wet grotto floor, teal-green wet stone, puddles, moisture sheen, algae patches. Diamond shape only, no walls or objects, transparent background outside diamond."
   },
   {
@@ -339,7 +339,7 @@
     "dimensions": "64x32",
     "frames": 5,
     "zone": "ember",
-    "passes": false,
+    "passes": true,
     "prompt": "64x32 isometric diamond tile: Ember pit floor, cracked dark stone, orange lava glow in cracks, heat shimmer. Diamond shape only, no walls or objects, transparent background outside diamond."
   },
   {
@@ -350,7 +350,7 @@
     "dimensions": "64x32",
     "frames": 5,
     "zone": "mushroom",
-    "passes": false,
+    "passes": true,
     "prompt": "64x32 isometric diamond tile: Dark forest floor, mossy stone, dead leaves, tiny mushrooms, damp earth. Diamond shape only, no walls or objects, transparent background outside diamond."
   },
   {
@@ -360,7 +360,7 @@
     "description": "Stonekettle logo with dwarven cooking theme",
     "dimensions": "256x128",
     "frames": 1,
-    "passes": false,
+    "passes": true,
     "prompt": "256x128 logo, isolated, no background: 'STONEKETTLE' text, carved stone letters, iron cooking pot integrated, dwarven runes, warm glow accents, transparent background."
   },
   {
@@ -370,7 +370,7 @@
     "description": "Start game button, normal/hover/pressed states",
     "dimensions": "128x48",
     "frames": 3,
-    "passes": false,
+    "passes": true,
     "prompt": "128x48 button spritesheet, isolated: 'START' on stone tablet, iron hinges, 3 horizontal states - normal, hover glow, pressed indent. No background."
   },
   {
@@ -380,7 +380,7 @@
     "description": "Cave kitchen scene for title screen",
     "dimensions": "640x480",
     "frames": 1,
-    "passes": false,
+    "passes": true,
     "prompt": "640x480 full scene (exception - background allowed): Underground dwarven kitchen, stone hearth with fire, hanging pots, ingredient shelves, warm torchlight, cozy cave atmosphere."
   },
   {
@@ -390,7 +390,7 @@
     "description": "Particle effect when collecting ingredient",
     "dimensions": "32x32",
     "frames": 6,
-    "passes": false,
+    "passes": true,
     "prompt": "32x32 horizontal animation strip, isolated: Gathering sparkle effect, 6 frames, golden particles burst outward then fade, transparent background."
   },
   {
@@ -400,7 +400,7 @@
     "description": "Steam/glow effect on successful craft",
     "dimensions": "48x48",
     "frames": 8,
-    "passes": false,
+    "passes": true,
     "prompt": "48x48 horizontal animation strip, isolated: Cooking success effect, 8 frames, warm steam burst, golden sparkles, magical glow, transparent background."
   },
   {
@@ -410,7 +410,7 @@
     "description": "Current zone name display frame",
     "dimensions": "128x32",
     "frames": 1,
-    "passes": false,
+    "passes": true,
     "prompt": "128x32 UI element, isolated, no background: Stone signpost frame, iron brackets, space for zone name text, weathered but readable."
   }
 ]
